@@ -34,14 +34,19 @@ For creating it you can e.g. use the openssl tool https://linux.die.net/man/1/op
 
 ##### 1.3. Create folder for your deployment 
 * `mkdir symbiote-core` 
-* copy the necessary configuration from
+* create a folder named configuration inside your deployment folder
+```
+`cd symbiote-core` 
+`mkdir configuration` 
+```
+* copy the necessary configuration files from [here](https://github.com/symbiote-h2020/SymbioteCore/tree/master/resources/configuration) to the configuration folder. **Keep the structure unchanged**
 * fill in all the fields marked with **_FILL ME_** in the _TODO_ section of the following files:
     * CoreConfigProperties/application.properties    
     * AuthenticationAuthorizationManager/bootstrap.properties
     * bootstrap.properties
 * copy the docker-compose files: 
-  * [docker-compose-swarm-core.yml]() and [docker-compose-prod-swarm-core.yml](). 
-  * Also, [docker-compose-ngrok-swarm-core.yml]() to run ngrok.
+  * [docker-compose-swarm-core.yml](https://github.com/symbiote-h2020/SymbioteCore/blob/master/resources/docker/docker-compose-swarm-core.yml) and [docker-compose-prod-swarm-core.yml](https://github.com/symbiote-h2020/SymbioteCore/blob/master/resources/docker/docker-compose-prod-swarm-core.yml). 
+  * Also, [docker-compose-ngrok-swarm-core.yml](https://github.com/symbiote-h2020/SymbioteCore/blob/master/resources/docker/docker-compose-ngrok-swarm-core.yml) to run ngrok.
 * uncomment and configure the proxy settings in the docker compose file (docker-compose-swarm-core.yml) if you are behind a proxy.
 
 ### 2. Configuring and starting components depending on your preferred deployment
