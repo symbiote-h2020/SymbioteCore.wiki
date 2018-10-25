@@ -36,7 +36,9 @@ For creating it you can e.g. use the openssl tool https://linux.die.net/man/1/op
 * `mkdir symbiote-core` 
 * change to that directory (e.g. `cd symbiote-core`)
 * download the _.zip_ configuration file from ... 
-* unzip the configuration file downloaded earlier and fill in the configuration required (marked as TODO)
+* unzip the configuration file downloaded earlier and change configuration files as required
+  * fill in any configuration marked as TODO
+  * add the keystore file _.p12_ generated earlier.
 * copy the docker-compose files: 
   * [docker-compose-swarm-core.yml]() and [docker-compose-prod-swarm-core.yml](). 
   * Also, [docker-compose-ngrok-swarm-core.yml]() to run ngrok.
@@ -56,6 +58,7 @@ For creating it you can e.g. use the openssl tool https://linux.die.net/man/1/op
     `$ sudo cp /etc/letsencrypt/live/{your domain}/fullchain.pem nginx-certificates`     
     `$ sudo cp /etc/letsencrypt/live/{your domain}/privkey.pem nginx-certificates`     
     `$ cd ../../`
+
 
 2. Run `docker swarm init` if the node is not a swarm manager. We use the swarm mode so that secrets are encrypted during transit and at rest. Docker secrets are only available to swarm services and not to standalone containers.
 3. Run `docker stack deploy -c docker-compose-swarm-core.yml -c docker-compose-prod-swarm.yml symbiote-app` to deploy the application.
