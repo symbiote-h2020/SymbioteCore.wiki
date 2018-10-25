@@ -5,4 +5,4 @@ This page is describing the steps to setup and run the symbIoTe Core components.
 There are 3 different approaches for starting your own symbIoTe Core components:
 1. From sources
 2. From jars
-3. Docker images
+3. [Downloading and configuring Docker containers](https://github.com/symbiote-h2020/SymbioteCore/wiki/SymbIoTeCore-from-docker)
