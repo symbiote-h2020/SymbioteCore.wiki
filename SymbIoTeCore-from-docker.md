@@ -33,6 +33,13 @@ This keystore will be used to self-initiliaze the AAM codes as Core AAM.
 For creating it you can e.g. use the openssl tool https://linux.die.net/man/1/openssl.
 
 ##### 1.3. Create folder for your deployment 
+---
+**IMPORTANT NOTE**
+
+Starting from release _**3.1.0**_, there are 2 extra steps needed as noted below.
+
+---
+
 * `mkdir symbiote-core` 
 * create a folder named configuration inside your deployment folder
 ```
@@ -44,6 +51,16 @@ For creating it you can e.g. use the openssl tool https://linux.die.net/man/1/op
     * CoreConfigProperties/application.properties    
     * AuthenticationAuthorizationManager/bootstrap.properties
     * bootstrap.properties
+* enter the CoreConfigProperties folder, make any changes (if) you want in the properties (e.g. rabbitMQ credentials) and commit the changes (_**Starting from release 3.1.0**_):
+```
+cd CoreConfigProperties
+git commit -am "SymbIoTe Core configuration"
+cd ..
+```
+* create a docker volume to hold the CoreConfigProperties. Replace the **_{docker stack name}_** (e.g. symbiote-app) in the command below with your selected docker stack name (_**Starting from release 3.1.0**_):
+```
+docker container run --rm -v $PWD/CoreConfigProperties:/source -v {docker stack name}_symbiote-vol-config:/home/CoreConfigProperties -w /source alpine cp -r . /home/CoreConfigProperties/
+```
 * copy the docker-compose files: 
   * [docker-compose-swarm-core.yml](https://github.com/symbiote-h2020/SymbioteCore/blob/master/resources/docker/docker-compose-swarm-core.yml) and [docker-compose-prod-swarm-core.yml](https://github.com/symbiote-h2020/SymbioteCore/blob/master/resources/docker/docker-compose-prod-swarm-core.yml). 
   * Also, [docker-compose-ngrok-swarm-core.yml](https://github.com/symbiote-h2020/SymbioteCore/blob/master/resources/docker/docker-compose-ngrok-swarm-core.yml) to run ngrok.
