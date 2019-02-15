@@ -47,6 +47,10 @@ Starting from release _**3.1.0**_, there are 2 extra steps needed as noted below
 `mkdir configuration` 
 ```
 * copy the necessary configuration files from [here](https://github.com/symbiote-h2020/SymbioteCore/tree/master/resources/configuration) to the configuration folder. **Keep the structure unchanged**
+* clone the CoreConfigProperties inside the configuration folder (_**Starting from release 3.1.0**_):
+```
+git clone https://github.com/symbiote-h2020/SymbioteCore.git configuration/CloudConfigProperties
+```
 * fill in all the fields marked with **_FILL ME_** in the _TODO_ section of the following files:
     * CoreConfigProperties/application.properties    
     * AuthenticationAuthorizationManager/bootstrap.properties
